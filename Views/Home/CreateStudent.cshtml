@@ -1,0 +1,51 @@
+@model FirstMcvApp.Models.Student
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Create New Student</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateStudent" method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter student name" />
+                            <div asp-validation-for="Name" class="text-danger"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label fw-bold"></label>
+                            <input asp-for="Age" class="form-control" placeholder="Enter age" />
+                            <div asp-validation-for="Age" class="text-danger"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Course" class="form-label fw-bold"></label>
+                            <input asp-for="Course" class="form-control" placeholder="Enter course" />
+                            <div asp-validation-for="Course" class="text-danger"></div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Save Student
+                            </button>
+                            <a asp-action="StudentList" class="btn btn-secondary">
+                                Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
